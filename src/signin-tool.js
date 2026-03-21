@@ -80,9 +80,11 @@ if (typeof commandArguments["user-agent"] === "string") {
         process.exit(1)
     }
 } else {
-    console.error(chalk.bold.redBright(`Syntax error! Value of ${chalk.magentaBright("--user-agent")} is not a string`))
-    helpText()
-    process.exit(1)
+    if (commandArguments["user-agent"] !== undefined) {
+        console.error(chalk.bold.redBright(`Syntax error! Value of ${chalk.magentaBright("--user-agent")} is not a string`))
+        helpText()
+        process.exit(1)
+    }
 }
 
 if (settings.saveCredentials === true && settings.loadCredentials === true && settings.clearCredentials === true) {
@@ -172,7 +174,7 @@ console.log(chalk.bold.greenBright(`Trying to fetch ${chalk.underline.magentaBri
 const portalRequest = await fetchWithCookies(portalPage, { redirect: "follow", headers: { "User-Agent": settings.userAgent } })
 const targetUrl = new URL(portalRequest.url)
 
-if (portalRequest.status !== 204) {
+if (portalRequest.status === 204) {
     console.log(chalk.bold.greenBright("✅ Looks like you're already connected! (got 204 response code)"))
 } else {
     console.log(chalk.bold.yellowBright("🔀 Captive Portal detected!"))
