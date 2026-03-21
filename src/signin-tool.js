@@ -8,7 +8,6 @@ import { read } from "read"
 const commandArguments = minimistLite(process.argv.slice(2))
 const portalPage = "http://connectivitycheck.gstatic.com/generate_204"
 const fetchWithCookies = fetchCookie(fetch)
-console.log(commandArguments)
 
 const settings = {
     saveCredentials: false,
