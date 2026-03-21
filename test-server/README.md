@@ -2,7 +2,17 @@
 The test-server is used as a sanity check for the main signin-tool. It implements only the bare minimum functionality needed for signin-tool to report a successful sign in. The `/login` endpoint does not implement any validation of the form data, it just blindly redirects to the URL specified in the `continue_url` query parameter.
 
 ## Usage
-You will need to remove this line in `signin-tool.js`:
+You will need to invert the captive portal check in `signin-tool.js`:
+```javascript
+if (portalRequest.status === 204) {
+    console.log(chalk.bold.greenBright("✅ Looks like you're already connected! (got 204 response code)"))
+```
+it should look like this afterwards:
+```javascript
+if (portalRequest.status !== 204) {
+    console.log(chalk.bold.greenBright("✅ Looks like you're already connected! (got 204 response code)"))
+```
+You will also need to remove this line:
 ```javascript
 const signinUrl = new URL(`login?${signinUrlSearchParams}`, targetUrl)
 ```
